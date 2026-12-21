@@ -5,7 +5,13 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+TARGET_EXCLUDE_QCOM_SEPOLICY := false
+TARGET_USES_GRALLOC4 := true
+SOONG_CONFIG_qtidisplay_gralloc4 := true
+
 include device/xiaomi/sdm660-common/BoardConfigCommon.mk
+include device/lineage/sepolicy/common/sepolicy.mk
+include device/lineage/sepolicy/qcom/sepolicy.mk
 
 # AVB
 BOARD_AVB_ENABLE := true
