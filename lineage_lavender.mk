@@ -24,6 +24,9 @@
 # Inherit device configuration
 $(call inherit-product, device/xiaomi/lavender/device.mk)
 
+# Mainline graphics: background blur is too costly on Adreno 512 at 266-465 MHz
+TARGET_ENABLE_BLUR := false
+
 # Inherit from our custom product configuration
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
@@ -46,8 +49,10 @@ PRODUCT_MODEL := Redmi Note 7
 TARGET_VENDOR_PRODUCT_NAME := lavender
 
 WITH_GMS := false
-TARGET_ENABLE_BLUR := true
 TARGET_ENABLE_FP_OVERRIDE := false
 PERF_ANIM_OVERRIDE := true
 
 -include vendor/evolution-priv/keys/keys.mk
+
+# drm_hwcomposer: let SurfaceFlinger predict HWC composition (AOSP default)
+PRODUCT_PRODUCT_PROPERTIES += debug.sf.predict_hwc_composition_strategy=1

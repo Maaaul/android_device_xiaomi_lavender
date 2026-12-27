@@ -35,7 +35,6 @@ TARGET_SCREEN_WIDTH := 1080
 
 # Camera
 PRODUCT_PACKAGES += \
-    camera.sdm660 \
     libMegviiFacepp-0.5.2 \
     libmmcamera_mg_faceppshim
 
@@ -111,4 +110,4 @@ PRODUCT_BRAND := Xiaomi
 PRODUCT_MANUFACTURER := Xiaomi
 
 # ViPER4Android FX
-$(call inherit-product, packages/apps/ViPER4AndroidFX/config.mk)
+# ViPER4AndroidFX dropped for mainline gate (not synced)
