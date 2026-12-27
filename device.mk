@@ -8,6 +8,15 @@
 # Inherit the sdm660-common definitions
 $(call inherit-product, device/xiaomi/sdm660-common/sdm660.mk)
 
+# Modem/WiFi (mainline): the kernel QCOM_PD_MAPPER serves the SDM660
+# protection domains (incl. mpss_wlan_pd), so the userspace pd-mapper
+# from qcom-common must not run: it finds no .jsn files under
+# /vendor/firmware and crash-loops. tqftpserv resolves the WLAN
+# firmware next to the remoteproc firmware name, i.e.
+# /vendor/firmware/wlanmdsp.mbn, so link it to the modem partition.
+PRODUCT_PACKAGES := $(filter-out pd-mapper pd-mapper.rc,$(PRODUCT_PACKAGES))
+PRODUCT_PACKAGES += firmware_wlanmdsp.mbn_symlink
+
 # Device Path
 DEVICE_PATH := device/xiaomi/lavender
 
